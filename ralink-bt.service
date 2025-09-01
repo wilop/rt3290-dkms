@@ -1,0 +1,16 @@
+[Unit]
+Description=Bluetooth Init for Ralink RT3290
+After=bluetooth.service
+Requires=bluetooth.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/ralink-bt-init.sh
+RemainAfterExit=true
+StandardOutput=journal
+StandardError=journal
+KillMode=process
+
+[Install]
+WantedBy=bluetooth.target
+WantedBy=multi-user.target

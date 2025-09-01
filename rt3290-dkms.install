@@ -1,0 +1,13 @@
+
+post_install(){
+    echo "Starting Ralink RT3290 Bluetooth service."
+    systemctl enable ralink-bt.service
+    systemctl start ralink-bt.service
+}
+
+pre_remove(){
+    echo "Stoping Ralink RT3290 Bluetooth service."
+    systemctl stop ralink-bt.service
+    systemctl disable ralink-bt.service
+}
+
